@@ -1,0 +1,25 @@
+name: namma_aalu_partner
+description: Namma Aalu partner app - jobs, OTP check-in and daily earnings for professionals.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  namma_core:
+    path: ../../packages/namma_core
+  shared_preferences: ^2.3.2
+  geolocator: ^13.0.1
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

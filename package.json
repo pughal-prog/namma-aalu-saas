@@ -1,0 +1,16 @@
+{
+  "name": "namma-aalu",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Namma Aalu: home services platform (API, ops console, customer and partner apps)",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @namma-aalu/api dev",
+    "dev:console": "pnpm --filter @namma-aalu/console dev",
+    "db:migrate": "pnpm --filter @namma-aalu/api db:migrate",
+    "db:seed": "pnpm --filter @namma-aalu/api seed",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm --filter @namma-aalu/api test && pnpm --filter @namma-aalu/api test:e2e"
+  }
+}

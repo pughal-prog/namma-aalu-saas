@@ -1,0 +1,11 @@
+packages:
+  - apps/api
+  - apps/console
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@tailwindcss/oxide'
+  - esbuild
+  - sharp
+  - unrs-resolver
+ignoredBuiltDependencies:
+  - '@scarf/scarf'

@@ -1,0 +1,39 @@
+# Local stack: docker compose up --build
+# Then seed demo data once: docker compose exec api node dist/db/seed.js
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: namma_aalu
+    ports: ['5432:5432']
+    volumes: ['pgdata:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      retries: 10
+
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/namma_aalu
+      NODE_ENV: development # shows the dev OTP in responses; use production with real MSG91 keys
+      JWT_SECRET: change-me-to-a-long-random-secret-before-deploying
+      CORS_ORIGINS: http://localhost:3000
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+    ports: ['4000:4000']
+
+  console:
+    build:
+      context: .
+      dockerfile: apps/console/Dockerfile
+      args: { NEXT_PUBLIC_API_URL: http://localhost:4000 }
+    depends_on: [api]
+    ports: ['3000:3000']
+
+volumes:
+  pgdata:
